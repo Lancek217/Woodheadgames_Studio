@@ -1,4 +1,13 @@
 <!DOCTYPE html>
+<!--
+  DRAFT kept in the game repo only. The owner publishes it to the website repo as
+  Rolling_Home_privacy-policy.html (live address https://woodheadgames.co.za/Rolling_Home_privacy-policy.html).
+  Adapted from Auto_Empire_2_privacy-policy.html. Every statement below was checked against the game code on
+  2026-11-11 except where an OWNER TO CONFIRM comment says otherwise. The Steam statements in section 10 were
+  checked against steam/main.js, steam/preload.js and steam/rich_presence_english.vdf on 2026-11-14.
+  Resolve each comment, then delete the comments.
+  Not legal advice.
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -36,44 +45,54 @@
 </head>
 <body>
   <main class="page">
-    <span class="badge">Woodhead Games</span>
+    <span class="badge">Woodheadgames Studio</span>
     <h1>Privacy Policy<br><em>Rolling Home: RV Survival</em></h1>
-    <p class="meta">Last updated: 11 November 2026</p>
-    <p class="meta">Developer: Woodhead Games · Contact: <a href="mailto:woodheadgamestudio@gmail.com">woodheadgamestudio@gmail.com</a> · Website: <a href="https://woodheadgames.co.za">woodheadgames.co.za</a><br>
-    App: Rolling Home: RV Survival (Android package name <code>com.woodheadgames.roadtripsurvival</code>)</p>
+    <!-- OWNER TO CONFIRM: set "Last updated" to the date this page is published. -->
+    <p class="meta">Last updated: 14 November 2026</p>
+    <!-- OWNER TO CONFIRM: the developer line is copied from the Auto Empire 2 page. Confirm whether the legal name (for example "Woodhead Games Studio Pty Ltd", as in the website footer) and a postal address must be shown, and whether this page should say sole trader or company. -->
+    <p class="meta">Developer: Woodheadgames Studio · Contact: <a href="mailto:woodheadgamestudio@gmail.com">woodheadgamestudio@gmail.com</a> · Website: <a href="https://woodheadgames.co.za">woodheadgames.co.za</a><br>
+    App: Rolling Home: RV Survival (Android package name <code>com.woodheadgames.roadtripsurvival</code>; also sold on Steam for Windows and Linux/Steam Deck)</p>
 
-    <p class="intro">This policy explains what information Rolling Home handles, why, and the choices you have. In short: the game keeps your progress on your device, shows ads through Google AdMob, and sells optional items through Google Play. Woodhead Games does not run accounts or servers for the game and does not collect your personal information.</p>
+    <p class="intro">This policy explains what information Rolling Home handles, why, and the choices you have. It covers two builds of the same game: the phone version on Android, and the Steam version for Windows and Linux/Steam Deck. The phone version keeps your progress on your device, shows ads through Google AdMob, and sells optional items through Google Play. The Steam version shows no ads and sells nothing inside the game; the Steam features are described in section 10. Woodheadgames Studio does not run accounts or servers for the game and does not collect your personal information.</p>
 
     <section>
       <h2>1. Game progress and settings on your device</h2>
-      <p>The game saves your progress, your settings (sound, controls, display options) and any permanent purchases in the app's local storage on your phone. The game does not send this data to Woodhead Games, and Woodhead Games cannot see it. If you use Android's device backup, Android may include the app's data in your Google account backup, under Google's own terms.</p>
+      <p>The game saves your progress, your settings (sound, controls, display options) and any permanent purchases in the app's local storage on your phone. This data never leaves your device through the game, and Woodheadgames Studio cannot see it.</p>
+      <!-- OWNER TO CONFIRM: the Auto Empire 2 page says the app is set not to back its data up to your Google account. Rolling Home's AndroidManifest.xml does not set allowBackup, so Android's default (backup on) may copy local storage to the player's Google account. Either set allowBackup in the manifest and add that sentence back, or keep this paragraph and say so. -->
+      <!-- OWNER TO CONFIRM: no in-game "Reset Game" button was found, so this paragraph names only uninstalling and clearing storage. Add the in-game route if one ships. -->
       <p>To delete it, uninstall the app, or clear the app's storage in your phone's Android settings. Either removes everything the game stored on your device.</p>
     </section>
 
     <section>
       <h2>2. Ads (Google AdMob)</h2>
+      <!-- OWNER TO CONFIRM: the code can show rewarded and interstitial ads (lib/systems/ads_service.dart), but the game page does not call them yet and the real ad unit ids are still empty. Keep this section only if the published build shows ads. The Auto Empire 2 wording "shown at natural breaks in play" was removed because Rolling Home's ad timing is not decided. -->
       <p>The game shows rewarded ads (you choose to watch them for a reward) and interstitial ads (full-screen ads). Ads are served by Google AdMob, Google's advertising service.</p>
       <p>Google's advertising SDK in the app receives technical information needed to serve ads, such as your advertising ID, device and app information, and ad interaction data. Google uses this under its own privacy policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
       <p>Before the app requests any ads, it checks your consent status with Google's User Messaging Platform. In regions where Google requires consent for ads (such as the European Economic Area, the United Kingdom, Switzerland and some US states), a consent form appears. If you do not give consent where it is required, the app does not request ads for that session. Whether ads are personalised depends on the choices you make in that form.</p>
-      <p>You can change your ad choices at any time through the ad privacy options the game offers in regions where Google requires them, and through your device's Google ad settings.</p>
-      <p>Where the game offers an ad-removal purchase, players who buy it do not see interstitial ads. Rewarded ads are only shown when you ask for them.</p>
+      <!-- OWNER TO CONFIRM: the consent options form is wired in the app shell (SFNative.privacy.showAdOptions) but no game screen calls it yet. Do not publish the next paragraph until a Settings button for ad choices exists, and match its name. -->
+      <p>You can change your ad choices at any time: open Settings and tap "Ad privacy options". This button appears only in regions where Google requires that you can change your choices.</p>
+      <!-- OWNER TO CONFIRM: the app has a Remove Ads entitlement that stops interstitial ads (AdsService.interstitialsSuppressed), but the product is a placeholder id (remove_ads). Confirm the final product name and delete this paragraph if the product does not ship. -->
+      <p>Players who buy the ad-removal purchase do not see interstitial ads. Rewarded ads are only shown when you ask for them.</p>
     </section>
 
     <section>
       <h2>3. In-app purchases (Google Play Billing)</h2>
-      <p>Optional items are sold through Google Play. Google processes the payment and keeps the purchase record. Woodhead Games does not receive your payment card details or billing address.</p>
+      <!-- OWNER TO CONFIRM: the game page has no shop screen yet and the product ids in lib/systems/iap_config.dart are placeholders. Keep this section only if the published build sells items, and name the real products. -->
+      <p>Optional items are sold through Google Play. Google processes the payment and keeps the purchase record. Woodheadgames Studio does not receive your payment card details or billing address.</p>
       <p>The game receives from Google Play whether you own a purchase, and keeps permanent purchases on your device. Consumable purchases are used up in the game.</p>
-      <p>Permanent purchases can be restored after reinstalling or changing phones through Google Play. Purchases, refunds and billing questions are handled by Google Play under Google's own terms and policies.</p>
+      <!-- OWNER TO CONFIRM: the Auto Empire 2 page mentions "Restore purchases in the game's shop". Rolling Home has no shop screen yet, so confirm that a restore function exists before keeping this sentence. -->
+      <p>To restore a permanent purchase after reinstalling or changing phones, use Restore purchases in the game. Purchases, refunds and billing questions are handled by Google Play under Google's own terms and policies.</p>
     </section>
 
     <section>
       <h2>4. Crash and performance information (Google Play)</h2>
-      <p>Woodhead Games does not add a crash-reporting or analytics SDK to the game. Crash and performance reports reach the developer only through Google Play vitals, which Google collects from devices whose owners have chosen to share usage and diagnostic data with Google and developers. Google's policy applies to that data.</p>
+      <p>Woodheadgames Studio does not add a crash-reporting or analytics SDK to the game. Crash and performance reports reach the developer only through Google Play vitals, which Google collects from devices whose owners have chosen to share usage and diagnostic data with Google and developers. Google's policy applies to that data.</p>
     </section>
 
     <section>
       <h2>5. Our other games list</h2>
-      <p>The game's "Our other games" page loads a short list of Woodhead Games titles from woodheadgames.co.za and keeps a copy on your device so it can show the list offline. Like any request to a website, this lets the website host see your device's IP address. The game sends no advertising ID, no game data and no personal information in this request. Tapping a game opens its Google Play page outside the game.</p>
+      <!-- OWNER TO CONFIRM: the game page fetches https://woodheadgames.co.za/other-games/games.json for its "Our other games" page (rolling_home/js/other-games.js). Confirm the website host's own logging, and whether to keep this section as written. The Auto Empire 2 page has no equivalent section. -->
+      <p>The game's "Our other games" page loads a short list of Woodheadgames Studio titles from woodheadgames.co.za and keeps a copy on your device so it can show the list offline. Like any request to a website, this lets the website host see your device's IP address. The game sends no advertising ID, no game data and no personal information in this request. Tapping a game opens its Google Play page outside the game.</p>
     </section>
 
     <section>
@@ -83,31 +102,48 @@
 
     <section>
       <h2>7. Information we do not collect</h2>
-      <p>The game has no user accounts, no sign-in, no analytics SDK, no location access, no access to your contacts or photos, and no chat or social features. Woodhead Games does not sell personal information.</p>
+      <p>The game has no user accounts, no sign-in, no analytics SDK, no location access, no access to your contacts or photos, and no chat or social features. Woodheadgames Studio does not sell personal information.</p>
     </section>
 
     <section>
       <h2>8. Children</h2>
-      <p>Rolling Home is intended for players aged 13 and over and is not designed for children. Ad requests are set to a general audience, and Woodhead Games does not knowingly collect personal information from children under 13.</p>
+      <!-- OWNER TO CONFIRM: the target age group is not decided (13 and older or 18 and older). Edit "13 and over" to match the Play Console Target audience answer. The ad tags in code are already set to a general audience (child-directed: no, under age of consent: no). -->
+      <p>Rolling Home is intended for players aged 13 and over and is not designed for children. Ad requests are set to a general audience, and Woodheadgames Studio does not knowingly collect personal information from children under 13.</p>
     </section>
 
     <section>
       <h2>9. Your choices and requests</h2>
       <ul class="list">
-        <li>Ad choices: the game's ad privacy options (where Google requires them), or your device's Google ad settings.</li>
+        <li>Ad choices: Settings, "Ad privacy options" (where Google requires it), or your device's ad settings.</li>
         <li>Game data: uninstall the app, or clear its storage in Android settings.</li>
         <li>Purchase records: Google Play.</li>
         <li>Ad data held by Google: Google's own privacy controls.</li>
-        <li>Anything Woodhead Games holds, such as emails you sent us: email <a href="mailto:woodheadgamestudio@gmail.com">woodheadgamestudio@gmail.com</a>. We hold no account or game-progress data on our servers, so there is usually nothing to delete on our side.</li>
+        <li>Anything Woodheadgames Studio holds, such as emails you sent us: email <a href="mailto:woodheadgamestudio@gmail.com">woodheadgamestudio@gmail.com</a>. We hold no account or game-progress data on our servers, so there is usually nothing to delete on our side.</li>
       </ul>
     </section>
 
     <section>
-      <h2>10. Changes to this policy</h2>
+      <h2>10. The Steam version (Windows and Linux/Steam Deck)</h2>
+      <!-- OWNER TO CONFIRM: checked against steam/main.js, steam/preload.js and steam/rich_presence_english.vdf on 2026-11-14. The local error log (tasks/backlog-parallel/rt-steam-error-log.md) and the Steam Cloud folder layout (rt-steam-cloud-config.md) were not built yet on that date: re-read this section after those two tasks ship and correct the folder names if the build differs. -->
+      <p>The Steam version is the desktop build of the same game. It shows no ads, adds no advertising SDK and sells nothing inside the game. The only payment is the game itself, bought on Steam, and Valve processes it; Woodheadgames Studio does not receive your card details or billing address. Woodheadgames Studio also runs no accounts and no game servers for the desktop build.</p>
+      <p>The game runs inside your Steam client. Steam keeps its own record of your account, hardware, play time and friends under Valve's Steam Privacy Policy: <a href="https://store.steampowered.com/privacy_agreement/">store.steampowered.com/privacy_agreement</a>. Steam tells the game which Steam account is playing, so saves, settings and achievements stay with that account. Woodheadgames Studio does not receive that identity.</p>
+      <p>These are the only Steam features that move data, with the exact data each one uses:</p>
+      <ul class="list">
+        <li><strong>Achievements.</strong> When you unlock an achievement, the game sends Steam that achievement's name and the fact that it is unlocked. Valve keeps the unlock on your Steam account and shows it in your profile. Nothing else is sent for this.</li>
+        <li><strong>Cloud saves (Steam Cloud).</strong> The game writes your save files to a folder on your computer, at <code>saves/</code> in the game's app-data folder. Steam copies that folder to your Steam account, so the same saves load when you sign in on another computer. Valve stores the files under your Steam account. With Steam Cloud turned off in the Steam client, the saves stay on your computer only.</li>
+        <li><strong>Rich presence.</strong> While you play, the game gives Steam one short status line for your friends list, such as "In the main menu", "Exploring the roadside", "Inside the RV", "Fixing the RV in the garage" or "Driving to Level 3 outpost", where the number is your current level. Nothing else is sent for this.</li>
+        <li><strong>Local error log.</strong> If the game hits an error, it adds a line to <code>logs/game.log</code> in the game's app-data folder (<code>%APPDATA%\Rolling Home</code> on Windows, <code>~/.config/Rolling Home</code> on Linux). A line holds the date, the error message and a short technical stack trace. The log never holds save contents or personal information, and nothing uploads it: it stays on your computer until you choose to attach it to a message to us.</li>
+        <li><strong>Window size.</strong> The desktop build remembers the window size and position in a small file in the same app-data folder, so the window opens where you left it.</li>
+      </ul>
+      <p>Your Steam account, friends list, cloud data and achievements are controlled by Valve. To see, change or delete them, use the Steam client and Valve's own privacy controls.</p>
+    </section>
+
+    <section>
+      <h2>11. Changes to this policy</h2>
       <p>If the game starts collecting new information, this policy will be updated before the change ships, and the "Last updated" date will change.</p>
     </section>
 
-    <footer>© Woodhead Games · <a href="https://woodheadgames.co.za">woodheadgames.co.za</a></footer>
+    <footer>© Woodheadgames Studio · <a href="https://woodheadgames.co.za">woodheadgames.co.za</a></footer>
   </main>
 </body>
 </html>
