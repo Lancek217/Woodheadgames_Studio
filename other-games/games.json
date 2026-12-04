@@ -30,6 +30,18 @@
       "title": "Simple Farming: Cozy Farm Life",
       "thumbnail": "simple-farming-io.png",
       "storeUrl": "https://play.google.com/store/apps/details?id=com.woodheadgames.cozyfarmlife"
+    },
+    {
+      "id": "mole-mine-idle",
+      "title": "Mole Mine Idle",
+      "thumbnail": "mole-mine-idle.webp",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.woodheadgames.molemine"
+    },
+    {
+      "id": "download-95",
+      "title": "Download 95",
+      "thumbnail": "download-95.webp",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.woodheadgames.download95"
     }
   ]
 }
